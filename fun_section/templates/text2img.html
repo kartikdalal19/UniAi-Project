@@ -1,0 +1,882 @@
+<!-- 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Text to Image</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .light-mode {
+      background-color: #f0f0f0;
+      color: #111;
+    }
+
+    h2 {
+      margin: 20px;
+    }
+
+    textarea, select, button {
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 90%;
+      max-width: 400px;
+      background-color: #2c2c2c;
+      color: white;
+    }
+
+    .light-mode textarea,
+    .light-mode select,
+    .light-mode button {
+      background-color: #ddd;
+      color: black;
+    }
+
+    button {
+      background-color: #ff0066;
+      cursor: pointer;
+    }
+
+    .spinner {
+      margin: 20px 0;
+      width: 40px;
+      height: 40px;
+      border: 5px solid #ccc;
+      border-top: 5px solid #ff0066;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .expected-time {
+      margin-bottom: 15px;
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 90%;
+      border-radius: 8px;
+    }
+
+    .download-link {
+      display: block;
+      margin-top: 10px;
+      color: #ff0066;
+    }
+
+    .history-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .history-images img {
+      width: 100px;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .toggle-button {
+      margin: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+            <div class="back"><button class="big-btn" onclick="location.href='/fun_section'">Back</button></div>
+
+  <h2>🖊️ Text to Image</h2>
+
+  <button class="toggle-button" onclick="toggleDarkMode()">🌓 Toggle Dark/Light</button>
+
+  <textarea id="prompt" rows="3" placeholder="Enter your prompt here..."></textarea>
+
+  <select id="style">
+    <option value="Realistic">Realistic</option>
+    <option value="Anime">Anime</option>
+    <option value="Oil Painting">Oil Painting</option>
+    <option value="Cyberpunk">Cyberpunk</option>
+    <option value="Cartoon">Cartoon</option>
+    <option value="Fantasy">Fantasy</option>
+    <option value="Pixel Art">Pixel Art</option>
+    <option value="Sketch">Sketch</option>
+    <option value="Watercolor">Watercolor</option>
+    <option value="Low Poly">Low Poly</option>
+    <option value="Noir">Noir</option>
+    <option value="Steampunk">Steampunk</option>
+    <option value="3D Render">3D Render</option>
+    <option value="Ink Art">Ink Art</option>
+    <option value="Minimalist">Minimalist</option>
+  </select>
+
+  <select id="quality">
+    <option>SD</option>
+    <option>HD</option>
+  </select>
+
+  <button id="generateButton" onclick="generateImage()">Generate Image</button>
+
+  <div class="spinner" id="spinner" style="display:none;"></div>
+  <div id="expected-time" class="expected-time" style="display:none;"></div>
+
+  <div id="output"></div>
+
+  <button class="toggle-button" onclick="toggleHistory()">📜 Show History</button>
+  <div id="history-section" style="display:none;">
+    <h3>History</h3>
+    <div id="history" class="history-images"></div>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("light-mode");
+    }
+
+    function toggleHistory() {
+      const section = document.getElementById("history-section");
+      section.style.display = section.style.display === "none" ? "block" : "none";
+    }
+
+    async function generateImage() {
+      const prompt = document.getElementById("prompt").value;
+      const style = document.getElementById("style").value;
+      const quality = document.getElementById("quality").value;
+      const output = document.getElementById("output");
+      const generateButton = document.getElementById("generateButton");
+
+      // Show spinner and expected time
+      document.getElementById("spinner").style.display = "block";
+      document.getElementById("expected-time").style.display = "block";
+      document.getElementById("expected-time").textContent =
+        quality === "HD" ? "Expected time: 4-5 minutes" : "Expected time: 2-3 minutes";
+
+      generateButton.disabled = true;
+      output.innerHTML = "";
+
+      const response = await fetch("/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, style, quality })
+      });
+
+      const data = await response.json();
+      const img = document.createElement("img");
+      img.src = "data:image/png;base64," + data.image;
+
+      const link = document.createElement("a");
+      link.href = img.src;
+      link.download = "generated.png";
+      link.innerText = "Download Image";
+      link.className = "download-link";
+
+      output.appendChild(img);
+      output.appendChild(link);
+
+      // Add to history
+      const history = document.getElementById("history");
+      const historyImg = document.createElement("img");
+      historyImg.src = img.src;
+      history.appendChild(historyImg);
+
+      // Reset states
+      document.getElementById("spinner").style.display = "none";
+      document.getElementById("expected-time").style.display = "none";
+      generateButton.disabled = false;
+    }
+  </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Text to Image</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0f0f0f;
+      --card: rgba(255,255,255,0.03);
+      --pink1: #ff0066;
+      --pink2: #ff4d94;
+      --muted: rgba(255,255,255,0.12);
+      --glass: rgba(255,255,255,0.02);
+      --accent-text: #fff;
+      --light-bg: #f5f5f5;
+      --light-text: #111;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background:var(--bg);
+      color:var(--accent-text);
+      font-family:Inter, "Segoe UI", Arial, sans-serif;
+      display:flex;
+      align-items:flex-start;
+      /* justify-content:; */
+      gap: 40px;
+      padding:28px;
+      transition:background .25s,color .25s;
+    }
+    .body.light,
+body.light * {
+  background-color: var(--light-bg);
+  color: var(--light-text) !important;
+}
+
+
+    /* Card */
+    .card{
+      width:100%;
+      max-width:960px;
+      background:var(--card);
+      border-radius:14px;
+      padding:18px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Top row */
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      min-width: 300px;
+      margin-bottom:14px;
+      position:relative;
+    }
+.back {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  margin: 0;
+  z-index: 1000;
+}
+
+
+.big-btn{
+    background-color: #ff0066;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 8px;
+    width: 100px;
+    cursor: pointer;
+}
+
+.big-btn:hover {
+    background-color: #cc0052;
+}
+    .big-btn{
+      background:linear-gradient(90deg,var(--pink1),var(--pink2));
+      color:#fff;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(255,0,102,0.12);
+      transition:transform .18s, box-shadow .18s;
+    }
+    .big-btn:hover{ transform:translateY(-3px); box-shadow:0 12px 30px rgba(255,0,102,0.18); }
+    .big-btn:active{ transform:scale(.97); }
+
+    h2{
+      margin:0;
+      text-align:center;
+      font-size:36px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:center;
+    }
+
+    /* Layout grid */
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:18px;
+    }
+    @media (max-width:100vw){
+      .grid{ grid-template-columns: 1fr; }
+      .back{ position:static; margin-bottom:8px; }
+    }
+
+    /* Controls (left) */
+    .controls{ display:flex; flex-direction:column; gap:10px; }
+    textarea{
+      min-height:92px;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:#171717;
+      color:var(--accent-text);
+      font-size:14px;
+      resize:vertical;
+      outline:none;
+      transition:box-shadow .18s, transform .12s;
+    }
+    textarea:focus{ box-shadow:0 8px 24px rgba(0,0,0,0.6); transform:translateY(-2px); }
+
+    select{
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:#171717;
+      color:var(--accent-text);
+      font-size:14px;
+      outline:none;
+      transition:transform .12s, box-shadow .12s;
+    }
+    select:focus{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.35); }
+
+    .row{ display:flex; gap:10px; align-items:center; }
+    .half{ flex:1; }
+
+    /* Generate button */
+    .toggle-button1{
+      background:linear-gradient(90deg,var(--pink1),var(--pink2));
+      color:#fff;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      letter-spacing:.3px;
+      box-shadow:0 10px 30px rgba(255,0,102,0.12);
+      transition:transform .16s, box-shadow .16s, opacity .16s;
+    }
+
+    #generateButton{
+      background:linear-gradient(90deg,var(--pink1),var(--pink2));
+      color:#fff;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      letter-spacing:.3px;
+      box-shadow:0 10px 30px rgba(255,0,102,0.12);
+      transition:transform .16s, box-shadow .16s, opacity .16s;
+    }
+    #generateButton:hover:not(:disabled){ transform:translateY(-3px) scale(1.02); box-shadow:0 18px 40px rgba(255,0,102,0.22); }
+    #generateButton:active{ transform:scale(.97); }
+    #generateButton:disabled{ opacity:.6; cursor:not-allowed; filter:grayscale(.08); box-shadow:none; transform:none; }
+
+    /* small toggle/button */
+    /* .toggle-button{
+      padding:8px 10px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:8px;
+      cursor:pointer;
+      color:var(--accent-text);
+      transition:transform .12s, background .12s;
+    }
+    .toggle-button:hover{ transform:translateY(-2px); background:rgba(255,255,255,0.02); } */
+
+
+ .toggle-button {
+            /* background-color: var(--btn-bg); */
+            border-radius: 100%;
+            color: white;
+            font-weight: bold;
+            width: 60px;
+            height: 60px;
+            font-size: 28px;
+            padding: 0;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.4s;
+            /* border: 2px solid var(--toggle-border); */
+
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .toggle-button:hover {
+            background-color: var(--btn-bg-hover);
+            transform: translateY(-2px) scale(1.1);
+        }    /* Preview (right) */
+    .preview{
+      background:var(--glass);
+      padding:14px;
+      border-radius:12px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:280px;
+      gap:10px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .preview .meta{ text-align:center; font-size:13px; color:rgba(255,255,255,0.75); }
+    .preview img{
+      max-width:100%;
+      border-radius:10px;
+      display:block;
+      box-shadow:0 8px 30px rgba(255,0,102,0.12);
+      opacity:0;
+      transform:translateY(6px);
+      transition:opacity .36s ease, transform .36s ease;
+    }
+    .preview img.visible{ opacity:1; transform:translateY(0); }
+
+    .download-link{
+      color:var(--pink1);
+      text-decoration:none;
+      font-weight:700;
+      display:inline-block;
+      margin-top:6px;
+      padding:8px 12px;
+      border-radius:8px;
+      background:linear-gradient(90deg, rgba(255,0,102,0.08), rgba(255,77,148,0.06));
+    }
+    
+
+    /* Spinner */
+    .spinner{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      border:5px solid rgba(255,255,255,0.08);
+      border-top:5px solid var(--pink1);
+      animation:spin 0.95s linear infinite;
+      margin:8px auto;
+      display:none;
+    }
+    @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+    .expected-time{ font-style:italic; font-size:13px; color:rgba(255,255,255,0.75); }
+
+    /* Progress bar (subtle) */
+    /* .progress-wrap{ width:100%; background:rgba(255,255,255,0.03); border-radius:999px; overflow:hidden; height:10px; } */
+    /* .progress{ height:100%; width:0%; background:linear-gradient(90deg,var(--pink1),var(--pink2)); transition: width .25s ease; } */
+
+    /* History */
+    .history-toggle{ margin-top:12px; display:flex; justify-content:center; }
+    #history-section{ display:none; margin-top:12px; }
+    .history-images{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+    .history-images img{
+      width:86px; height:86px; object-fit:cover; border-radius:8px;
+      border:1px solid rgba(255,255,255,0.04); cursor:pointer; transition: transform .18s, box-shadow .18s;
+    }
+    .history-images img:hover{ transform:scale(1.06); box-shadow:0 10px 30px rgba(0,0,0,0.45); }
+
+    /* light-mode tweaks */
+    .body.light textarea, .body.light select{ background:#fff; color:#111 }
+    .body.light .preview{ background:#fff }
+    .body.light.card{ border-color:rgba(0,0,0,0.06) }
+
+    /* small screens */
+    @media (max-width:540px){
+      .preview{ min-height:220px }
+      .top h2{ font-size:18px }
+      .history-images img{ width:70px; height:70px }
+    }
+
+
+
+        /* Icons for toggle */
+        .toggle-button .moon {
+            display: inline-block;
+        }
+        body.light .toggle-button .moon {
+            display: none;
+        }
+        .toggle-button .sun {
+            display: none;
+        }
+        body.light .toggle-button .sun {
+            display: inline-block;
+        }
+.toggle-button .moon,
+.toggle-button .sun {
+  border-radius: 50%;
+  padding: 5px;
+  transition: background-color 0.3s;
+}
+
+/* Moon emoji: black background and white text in dark mode */
+.toggle-button .moon {
+  background-color: #000000;
+  color: white;
+  size: 1000px;
+}
+
+/* Sun emoji: white/very light gray background and black text in light mode */
+body.light .toggle-button .sun {
+  background-color: #f2f2f2; /* light shade of white */
+  color: #222222;            /* dark text for contrast */
+}
+
+/* Show/hide the emojis based on theme */
+.toggle-button .sun {
+  display: none;
+}
+
+body.light .toggle-button .moon {
+  display: none;
+}
+
+body.light .toggle-button .sun {
+  display: inline-block;
+}
+
+.toggle-button .moon {
+  display: inline-block;
+}
+body.light .toggle-button .moon {
+    display: none;
+  }
+  body.light .toggle-button .sun {
+    display: inline-block;
+  }
+
+  /* LIGHT MODE STYLES */
+  body.light {
+    background-color: white;
+    color: black;
+  }
+  body.light .container {
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 20px rgba(255, 0, 102, 0.2);
+    color: black;
+  }
+  body.light .result-card {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    color: black;
+  }
+  body.light .button1,
+  body.light .back button {
+    background-color: #ff3385;
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  body.light .button1:hover,
+  body.light .back button:hover {
+    background-color: #ff0066;
+  }
+  body.light input[type="file"] {
+    background-color: #e0e0e0;
+    color: black;
+    cursor: pointer;
+  }
+  body.light input[type="file"]::-webkit-file-upload-button {
+    background: #ff0066;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  body.light input[type="file"]::-webkit-file-upload-button:hover {
+    background: #ff3385;
+  }
+
+  /* Text colors override */
+  body.light p,
+  body.light h1,
+  body.light h2,
+  body.light h3,
+  body.light label,
+  body.light span {
+    color: black !important;
+  }
+span{
+    font-size: 40px;
+}
+body{
+    min-width: 300px;
+}
+
+  </style>
+</head>
+<body>
+     <div class="back">
+        <button class="big-btn" onclick="location.href='/fun_section'">Back</button>
+      </div>
+  <div class="card" id="appCard">
+    <div class="top">
+     
+
+      <h2>🖊️ Text to Image</h2>
+
+      
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: controls -->
+      <div class="controls">
+        <textarea id="prompt" rows="3" placeholder="Enter your prompt here..."></textarea>
+
+        <div class="row">
+          <div class="half">
+            <label for="style" style="font-size:13px;opacity:0.85">Style</label>
+            <select id="style" aria-label="style selector">
+              <option value="Realistic">Realistic</option>
+              <option value="Anime">Anime</option>
+              <option value="Oil Painting">Oil Painting</option>
+              <option value="Cyberpunk">Cyberpunk</option>
+              <option value="Cartoon">Cartoon</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Pixel Art">Pixel Art</option>
+              <option value="Sketch">Sketch</option>
+              <option value="Watercolor">Watercolor</option>
+              <option value="Low Poly">Low Poly</option>
+              <option value="Noir">Noir</option>
+              <option value="Steampunk">Steampunk</option>
+              <option value="3D Render">3D Render</option>
+              <option value="Ink Art">Ink Art</option>
+              <option value="Minimalist">Minimalist</option>
+            </select>
+          </div>
+
+          <div class="half">
+            <label for="quality" style="font-size:13px;opacity:0.85">Quality</label>
+            <select id="quality" aria-label="quality selector">
+              <option>SD</option>
+              <option>HD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="generateButton" onclick="generateImage()">🎨 Generate Image</button>
+        </div>
+
+        <div id="expected-time" class="expected-time" style="display:none;"></div>
+        <div class="spinner" id="spinner" aria-hidden="true"></div>
+
+        <!-- <div class="progress-wrap" style="display:none;margin-top:8px;">
+          <div class="progress" id="progressBar"></div>
+        </div> -->
+
+        <div class="history-toggle">
+          <button class="toggle-button1" onclick="toggleHistory()">📜 Show  History</button>
+        </div>
+
+        <div id="history-section">
+          <h3 style="text-align:center;margin:6px 0 8px 0">History</h3>
+          <div id="history" class="history-images"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: preview -->
+      <div class="preview" aria-live="polite">
+        <div style="width:100%;text-align:center;color:rgba(255,255,255,0.7)">
+          <div style="font-weight:700">Preview</div>
+          <div style="font-size:13px;margin-top:4px">Generated image will appear here</div>
+        </div>
+
+        <div id="output"></div>
+
+        <a id="downloadLink" class="download-link" style="display:none" href="#" download="generated.png">⬇ Download Image</a>
+      </div>
+    </div>
+  </div>
+
+        <button class="toggle-button" onclick="toggleDarkMode()">
+            <span class="moon">🌙</span>
+            <span class="sun">🔆</span>
+        </button>
+  <script>
+    // DOM refs
+    const spinner = document.getElementById('spinner');
+    const expectedTimeEl = document.getElementById('expected-time');
+    const generateBtn = document.getElementById('generateButton');
+    // const progressWrap = document.querySelector('.progress-wrap');
+    // const progressBar = document.getElementById('progressBar');
+    const output = document.getElementById('output');
+    const downloadLink = document.getElementById('downloadLink');
+    const historyContainer = document.getElementById('history');
+    const historySection = document.getElementById('history-section');
+
+           // On page load, check for saved theme preference
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('light');
+            if (document.body.classList.contains('light')) {
+                localStorage.setItem('theme', 'light');
+            } else {
+                localStorage.removeItem('theme');
+            }
+        }
+    function toggleHistory(){
+      historySection.style.display = historySection.style.display === 'none' || historySection.style.display === '' ? 'block' : 'none';
+    }
+
+    // Helper: show spinner + progress animation until response
+    let progInterval = null;
+    // function startProgress() {
+    //   progressWrap.style.display = 'block';
+    //   progressBar.style.width = '4%';
+    //   let p = 4;
+    //   progInterval = setInterval(() => {
+    //     if (p < 88) {
+    //       p += Math.random() * 8; // random increment so it feels natural
+    //       progressBar.style.width = Math.min(p, 88) + '%';
+    //     }
+    //   }, 500);
+    // }
+    // function completeProgress() {
+    //   clearInterval(progInterval);
+    //   progressBar.style.width = '100%';
+    //   setTimeout(() => {
+    //     progressBar.style.width = '0%';
+    //     progressWrap.style.display = 'none';
+    //   }, 600);
+    // }
+
+    // async function generateImage(){
+    //   const prompt = document.getElementById('prompt').value;
+    //   const style = document.getElementById('style').value;
+    //   const quality = document.getElementById('quality').value;
+
+    async function generateImage() {
+        console.log("generateImage() called");
+
+  const generateBtn = document.getElementById("generateButton");
+  if (generateBtn.disabled) {
+    // Button disabled, ignore click
+    return;
+  }
+
+  const prompt = document.getElementById("prompt").value;
+  const style = document.getElementById("style").value;
+  const quality = document.getElementById("quality").value;
+  const output = document.getElementById("output");
+
+  // minimal validation
+  if (!prompt.trim()) {
+    alert('Please enter a prompt.');
+    return;
+  }
+
+  // UI: start
+  spinner.style.display = 'block';
+  expectedTimeEl.style.display = 'block';
+  expectedTimeEl.textContent = quality === 'HD' ? 'Expected time: 4-5 minutes' : 'Expected time: 2-3 minutes';
+  generateBtn.disabled = true;
+  output.innerHTML = '';
+  downloadLink.style.display = 'none';
+  // startProgress();
+
+  try {
+    const res = await fetch('/generate', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({prompt, style, quality})
+    });
+
+    if (!res.ok) {
+      // fallback: show placeholder image if server returns error
+      const fallback = placeholderImage(prompt, quality);
+      showImage(fallback);
+      console.warn('Server returned status', res.status);
+    } else {
+      const data = await res.json();
+      if (data && data.image) {
+        const src = 'data:image/png;base64,' + data.image;
+        showImage(src);
+      } else {
+        const fallback = placeholderImage(prompt, quality);
+        showImage(fallback);
+        console.warn('Unexpected response:', data);
+      }
+    }
+  } catch (err) {
+    console.error('Network error', err);
+    const fallback = placeholderImage(prompt, quality);
+    showImage(fallback);
+  } finally {
+    spinner.style.display = 'none';
+    expectedTimeEl.style.display = 'none';
+    generateBtn.disabled = false;
+    // completeProgress();
+  }
+}
+
+    // display generated image in preview, setup download and history
+    function showImage(src) {
+      const img = document.createElement('img');
+      img.onload = () => { img.classList.add('visible'); };
+      img.alt = 'Generated image';
+      img.src = src;
+
+      // clear preview and append
+      output.innerHTML = '';
+      output.appendChild(img);
+
+      // setup download link
+      downloadLink.href = src;
+      downloadLink.style.display = 'inline-block';
+
+      // add to history (prepend)
+      const thumb = document.createElement('img');
+      thumb.src = src;
+      thumb.alt = 'history-thumb';
+      thumb.onclick = () => {
+        // on click show the clicked image in preview
+        const copy = document.createElement('img');
+        copy.src = thumb.src;
+        copy.alt = 'Selected from history';
+        copy.classList.add('visible');
+        output.innerHTML = '';
+        output.appendChild(copy);
+        downloadLink.href = thumb.src;
+        downloadLink.style.display = 'inline-block';
+      };
+      historyContainer.insertBefore(thumb, historyContainer.firstChild);
+    }
+
+    // placeholder generator (used when backend fails) — uses via.placeholder.co to show prompt text
+    function placeholderImage(prompt, quality) {
+      // map SD/HD to sizes for placeholder
+      const size = (quality === 'HD') ? '768x768' : '512x512';
+      const text = encodeURIComponent(prompt.slice(0, 60) || 'Generated');
+      return `https://via.placeholder.com/${size}.png?text=${text}`;
+    }
+
+    // Unload progress interval on page leave
+    window.addEventListener('beforeunload', () => { clearInterval(progInterval); });
+  </script>
+</body>
+</html>

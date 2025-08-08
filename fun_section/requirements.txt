@@ -1,0 +1,19 @@
+# flask
+# torch
+# diffusers
+# transformers
+# accelerate
+# safetensors
+# Pillow
+
+flask
+torch
+diffusers
+transformers
+accelerate
+safetensors
+Pillow
+opencv-python
+numpy
+
+
